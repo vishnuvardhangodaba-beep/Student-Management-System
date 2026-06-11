@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<h1>🎓 Student Management System</h1>
+
+<button id="themeBtn">
+    🌙 Dark Mode
+</button>
+
+<h3 id="studentCount">
+    Total Students: 0
+</h3>
+
+<h3 id="topper">
+    🏆 Topper: None
+</h3>
+
+<h3 id="average">
+    📊 Average Marks: 0
+</h3>
+
+<h3 id="highestMarks">
+    🥇 Highest Marks: 0
+</h3>
+
+<h3 id="lowestMarks">
+    📉 Lowest Marks: 0
+</h3>
+
+<div class="dashboard">
+
+    <div class="chart-box">
+
+        <h2>📊 Student Analytics</h2>
+
+        <div class="chart-container">
+            <canvas id="studentChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="leaderboard-box">
+
+        <h2>🏅 Student Leaderboard</h2>
+
+        <div id="leaderboard"></div>
+
+    </div>
+
+</div>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="text" id="roll" placeholder="Roll Number">
+
+<input type="text" id="branch" placeholder="Branch">
+
+<input type="number" id="marks" placeholder="Marks">
+
+<input type="file" id="photo">
+
+<button onclick="addStudent()">
+    Add Student
+</button>
+
+<br><br>
+
+<input
+    type="text"
+    id="search"
+    placeholder="Search Student"
+>
+
+<button onclick="searchStudent()">
+    Find Student
+</button>
+
+<button onclick="resetSearch()">
+    Reset Search
+</button>
+
+<button onclick="exportCSV()">
+    Export CSV
+</button>
+
+<br><br>
+
+<table>
+
+    <thead>
+
+    <tr>
+        <th>Photo</th>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Branch</th>
+        <th>Marks</th>
+        <th>Grade</th>
+        <th>Action</th>
+    </tr>
+
+    </thead>
+
+    <tbody id="studentList">
+
+    </tbody>
+
+</table>
+```
+
+</div>
+
+<script src="script.js"></script>
+
+<footer>
+
+<hr>
+
+<p>
+🎓 Student Management System
+Built By Vardhan
+</p>
+
+</footer>
+
+</body>
+</html>
