@@ -62,6 +62,9 @@ Student-Management-System/
 ├── index.html    # Dashboard markup and page sections
 ├── style.css     # Responsive layout, components, and themes
 ├── script.js     # Student workflows, persistence, charts, and exports
+├── screenshots/
+│   ├── dashboard.png          # Dashboard overview screenshot
+│   └── student-management.png # Student roster screenshot
 └── README.md     # Project documentation
 ```
 
@@ -88,15 +91,13 @@ Student records and photos are saved in the browser profile that runs the app. T
 
 ## Screenshots
 
-Add screenshots to a `screenshots/` folder when available, then replace each placeholder with a Markdown image link.
-
 ### Dashboard overview
 
-> 📸 **Screenshot placeholder:** Add the dashboard screenshot at `screenshots/dashboard.png`.
+![Dashboard Overview](screenshots/dashboard.png)
 
 ### Student management
 
-> 📸 **Screenshot placeholder:** Add the student roster screenshot at `screenshots/student-management.png`.
+![Student Management](screenshots/student-management.png)
 
 ## Future Improvements
 
