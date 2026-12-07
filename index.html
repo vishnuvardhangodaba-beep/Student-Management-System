@@ -1,162 +1,126 @@
-<!DOCTYPE html>
-
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Student Management System</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Student Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="CampusFlow home">
+        <span class="brand-mark">C</span><span class="brand-copy"><strong>CampusFlow</strong><small>STUDENT PORTAL</small></span>
+      </a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-section="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a class="nav-link" href="#students" data-section="students"><span class="nav-icon">♙</span>Students</a>
+        <a class="nav-link" href="#analytics" data-section="analytics"><span class="nav-icon">▥</span>Analytics</a>
+        <a class="nav-link" href="#leaderboard" data-section="leaderboard"><span class="nav-icon">♜</span>Leaderboard</a>
+        <a class="nav-link" href="#certificates" data-section="certificates"><span class="nav-icon">▧</span>Certificates</a>
+        <a class="nav-link" href="#reports" data-section="reports"><span class="nav-icon">⇩</span>Export reports</a>
+      </nav>
+      <p class="nav-label nav-label-lower">PREFERENCES</p>
+      <nav aria-label="Preferences"><a class="nav-link" href="#settings" data-section="settings"><span class="nav-icon">⚙</span>Settings</a></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-symbol">✦</span><strong>Your campus, at a glance</strong><p>Keep student progress organized and moving forward.</p></div>
+        <div class="sidebar-user"><span class="avatar avatar-admin">VV</span><span><strong>Vardhan</strong><small>Administrator</small></span><span class="user-dots">···</span></div>
+      </div>
+    </aside>
 
-<div class="container">
-
-```
-<h1>🎓 Student Management System</h1>
-
-<button id="themeBtn">
-    🌙 Dark Mode
-</button>
-
-<h3 id="studentCount">
-    Total Students: 0
-</h3>
-
-<h3 id="topper">
-    🏆 Topper: None
-</h3>
-
-<h3 id="average">
-    📊 Average Marks: 0
-</h3>
-
-<h3 id="highestMarks">
-    🥇 Highest Marks: 0
-</h3>
-
-<h3 id="lowestMarks">
-    📉 Lowest Marks: 0
-</h3>
-
-<div class="dashboard">
-
-    <div class="chart-box">
-
-        <h2>📊 Student Analytics</h2>
-
-        <div class="chart-container">
-            <canvas id="studentChart"></canvas>
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><strong id="currentSection">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search students..." aria-label="Search students"><kbd>⌘ K</kbd></label>
+          <span class="today-date" id="todayDate"></span>
+          <button class="icon-button theme-button" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+          <div class="header-profile"><span class="avatar avatar-admin">VV</span><span><strong>Vardhan</strong><small>Administrator</small></span></div>
         </div>
+      </header>
 
+      <main class="content" id="dashboard">
+        <section class="welcome-row" aria-labelledby="welcomeTitle">
+          <div><p class="eyebrow">YOUR CAMPUS OVERVIEW</p><h1 id="welcomeTitle">Welcome to Student Management Dashboard</h1><p class="welcome-subtitle">Here’s what’s happening across your students today.</p></div>
+          <button class="button button-primary" id="openAddBtn" type="button"><span>＋</span> Add student</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Student summary statistics">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-blue">♙</span><span class="stat-caption">STUDENT BODY</span></div><p class="stat-label">Total students</p><strong class="stat-value" id="studentCount">0</strong><span class="stat-foot">Currently enrolled</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-green">⌁</span><span class="stat-caption">CLASS PERFORMANCE</span></div><p class="stat-label">Average marks</p><strong class="stat-value" id="average">0<span class="value-suffix"> / 100</span></strong><span class="stat-foot">Across all students</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-violet">↗</span><span class="stat-caption">TOP PERFORMANCE</span></div><p class="stat-label">Highest marks</p><strong class="stat-value" id="highestMarks">0<span class="value-suffix"> / 100</span></strong><span class="stat-foot" id="topper">No topper yet</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon icon-amber">⌄</span><span class="stat-caption">NEEDS ATTENTION</span></div><p class="stat-label">Lowest marks</p><strong class="stat-value" id="lowestMarks">0<span class="value-suffix"> / 100</span></strong><span class="stat-foot">Room to grow</span></article>
+        </section>
+
+        <section class="analytics-section" id="analytics" aria-labelledby="analyticsTitle">
+          <div class="section-heading"><div><p class="eyebrow">INSIGHTS</p><h2 id="analyticsTitle">Student analytics</h2></div><span class="updated-label"><span class="live-dot"></span> Live data</span></div>
+          <div class="analytics-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>Grade distribution</h3><p>Student count by grade band</p></div><span class="chart-chip">Grades</span></div><div class="chart-wrap"><canvas id="gradeChart" aria-label="Grade distribution chart"></canvas></div></article>
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>Students by branch</h3><p>Enrollment across departments</p></div><span class="chart-chip">Branches</span></div><div class="chart-wrap"><canvas id="branchChart" aria-label="Students by branch chart"></canvas></div></article>
+            <article class="panel chart-panel performance-panel"><div class="panel-heading"><div><h3>Performance comparison</h3><p>Marks across the top students</p></div><span class="chart-chip">Marks / 100</span></div><div class="chart-wrap performance-wrap"><canvas id="performanceChart" aria-label="Performance comparison chart"></canvas></div></article>
+            <article class="panel chart-panel performance-panel"><div class="panel-heading"><div><h3>Average marks by branch</h3><p>Department averages on a 100-point scale</p></div><span class="chart-chip">Branch average</span></div><div class="chart-wrap performance-wrap"><canvas id="averageChart" aria-label="Average marks by branch chart"></canvas></div></article>
+          </div>
+        </section>
+
+        <section class="management-section" id="students" aria-labelledby="studentsTitle">
+          <div class="section-heading management-heading"><div><p class="eyebrow">ROSTER</p><h2 id="studentsTitle">Student management</h2><p class="section-description">Review and manage your student records.</p></div><button class="button button-primary" id="openAddBtnSecondary" type="button"><span>＋</span> Add student</button></div>
+          <article class="panel table-panel">
+            <div class="table-toolbar"><div class="table-title"><h3>All students <span class="count-pill" id="tableCount">0</span></h3><p>Search, sort, and filter your roster.</p></div><div class="table-filters"><label class="filter-search"><span aria-hidden="true">⌕</span><input id="tableSearch" type="search" placeholder="Search students" aria-label="Search table"></label><select id="branchFilter" aria-label="Filter by branch"><option value="All">All branches</option></select><select id="sortSelect" aria-label="Sort students"><option value="rank">Sort: Rank</option><option value="name">Sort: Name A–Z</option><option value="high">Marks: High to low</option><option value="low">Marks: Low to high</option></select></div></div>
+            <div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>RANK</th><th>ROLL NUMBER</th><th>BRANCH</th><th>MARKS</th><th>GRADE</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="studentList"></tbody></table><div class="empty-state" id="emptyState" hidden><span class="empty-icon">♙</span><strong id="emptyTitle">No students yet</strong><p id="emptyDescription">Add a student to start building your roster.</p><button class="button button-secondary" id="emptyAddBtn" type="button">＋ Add your first student</button></div></div>
+            <div class="table-footer"><span id="paginationInfo">Showing 0 students</span><div class="pagination" id="pagination"></div></div>
+          </article>
+        </section>
+
+        <section class="leaderboard-section" id="leaderboard" aria-labelledby="leaderboardTitle">
+          <div class="section-heading"><div><p class="eyebrow">CELEBRATING EXCELLENCE</p><h2 id="leaderboardTitle">Leaderboard</h2><p class="section-description">Recognizing students leading the way.</p></div><a class="text-link" href="#students">View all students <span>→</span></a></div>
+          <article class="panel leaderboard-panel"><div class="leaderboard-list" id="leaderboardList"></div><div class="leaderboard-empty" id="leaderboardEmpty" hidden>No students to rank yet.</div></article>
+        </section>
+
+        <section class="certificates-section" id="certificates" aria-labelledby="certificatesTitle">
+          <div class="section-heading"><div><p class="eyebrow">RECOGNITION</p><h2 id="certificatesTitle">Certificates</h2><p class="section-description">Generate a certificate of achievement for a student.</p></div></div>
+          <article class="panel certificate-tools"><div class="certificate-copy"><span class="certificate-icon">▧</span><div><strong>Certificate of Achievement</strong><p>Select a student to preview their certificate in a new window.</p></div></div><div class="certificate-actions"><select id="certificateStudent" aria-label="Select certificate student"><option value="">Select a student</option></select><button class="button button-primary" id="certificateBtn" type="button">Generate certificate</button></div></article>
+        </section>
+
+        <section class="reports-section" id="reports" aria-labelledby="reportsTitle">
+          <div class="section-heading"><div><p class="eyebrow">YOUR DATA</p><h2 id="reportsTitle">Export reports</h2><p class="section-description">Download a portable CSV copy of the student roster.</p></div></div>
+          <article class="panel report-card"><div class="report-icon">⇩</div><div class="report-copy"><strong>Student roster report</strong><p>Includes student name, roll number, branch, and marks.</p></div><button class="button button-secondary" id="exportBtn" type="button">Export CSV <span>↗</span></button></article>
+        </section>
+
+        <section class="settings-section" id="settings" aria-labelledby="settingsTitle">
+          <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2 id="settingsTitle">Settings</h2><p class="section-description">Personalize your dashboard appearance.</p></div></div>
+          <article class="panel settings-card"><div class="settings-copy"><span class="settings-icon">☾</span><div><strong>Dark appearance</strong><p>Switch between light and dark dashboard themes.</p></div></div><button class="switch" id="themeSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark appearance"><span></span></button></article>
+        </section>
+
+        <footer class="page-footer"><span>CampusFlow · Student Management</span><span>Made for your campus community</span></footer>
+      </main>
     </div>
+  </div>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
-    <div class="leaderboard-box">
+  <dialog class="modal" id="studentModal" aria-labelledby="modalTitle">
+    <form id="studentForm" class="modal-card" novalidate>
+      <div class="modal-heading"><div><p class="eyebrow">STUDENT RECORD</p><h2 id="modalTitle">Add student</h2></div><button class="icon-button modal-close" type="button" id="closeModalBtn" aria-label="Close dialog">×</button></div>
+      <p class="modal-intro">Add a student to your roster. All fields are required except the photo.</p>
+      <label for="name">Student name</label><input type="text" id="name" autocomplete="name" placeholder="e.g. Alex Morgan" aria-describedby="nameError"><small class="error" id="nameError" aria-live="polite"></small>
+      <label for="roll">Roll number</label><input type="text" id="roll" placeholder="e.g. CS2026001" aria-describedby="rollError"><small class="error" id="rollError" aria-live="polite"></small>
+      <label for="branch">Branch / department</label><input type="text" id="branch" list="branchOptions" placeholder="e.g. Computer Science" aria-describedby="branchError"><datalist id="branchOptions"><option value="CSE"><option value="IT"><option value="ECE"><option value="EEE"></datalist><small class="error" id="branchError" aria-live="polite"></small>
+      <label for="marks">Marks <span class="label-hint">0–100</span></label><input type="number" id="marks" min="0" max="100" step="any" placeholder="Enter marks" aria-describedby="marksError"><small class="error" id="marksError" aria-live="polite"></small>
+      <label for="photo">Student photo <span class="label-hint">Optional · JPEG, PNG or WebP · up to 2 MB</span></label><input class="file-input" type="file" id="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photoError"><small class="error" id="photoError" aria-live="polite"></small>
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button class="button button-secondary" type="button" id="cancelModalBtn">Cancel</button><button class="button button-primary" type="submit" id="saveStudentBtn">Add student</button></div>
+    </form>
+  </dialog>
 
-        <h2>🏅 Student Leaderboard</h2>
-
-        <div id="leaderboard"></div>
-
-    </div>
-
-</div>
-
-<input type="text" id="name" placeholder="Student Name">
-
-<input type="text" id="roll" placeholder="Roll Number">
-
-<input type="text" id="branch" placeholder="Branch">
-
-<input type="number" id="marks" placeholder="Marks">
-
-<input type="file" id="photo">
-
-<button onclick="addStudent()">
-    Add Student
-</button>
-
-<br><br>
-
-<input
-    type="text"
-    id="search"
-    placeholder="Search Student"
->
-
-<button onclick="searchStudent()">
-    Find Student
-</button>
-
-<button onclick="resetSearch()">
-    Reset Search
-</button>
-
-<button onclick="exportCSV()">
-    Export CSV
-</button>
-
-<button onclick="sortHighToLow()">
-Sort Marks ↓
-</button>
-
-<button onclick="sortLowToHigh()">
-Sort Marks ↑
-</button>
-
-<select id="branchFilter" onchange="filterBranch()">
-
-<option value="All">All Branches</option>
-
-<option value="CSE">CSE</option>
-
-<option value="IT">IT</option>
-
-<option value="ECE">ECE</option>
-
-<option value="EEE">EEE</option>
-
-</select>
-
-<br><br>
-
-<table>
-
-    <thead>
-
-    <tr>
-    <th>Photo</th>
-    <th>Rank</th>
-    <th>Name</th>
-    <th>Roll No</th>
-    <th>Branch</th>
-    <th>Marks</th>
-    <th>Grade</th>
-    <th>Action</th>
-</tr>
-
-    </thead>
-
-    <tbody id="studentList">
-
-    </tbody>
-
-</table>
-```
-
-</div>
-
-<script src="script.js"></script>
-
-<footer>
-
-<hr>
-
-<p>
-🎓 Student Management System
-Built By Vardhan
-</p>
-
-</footer>
-
+  <dialog class="modal detail-modal" id="detailModal" aria-labelledby="detailName">
+    <div class="modal-card detail-card"><div class="modal-heading"><div><p class="eyebrow">STUDENT PROFILE</p><h2 id="detailName">Student details</h2></div><button class="icon-button modal-close" type="button" id="closeDetailBtn" aria-label="Close details">×</button></div><div id="detailContent" class="detail-content"></div></div>
+  </dialog>
 </body>
 </html>
