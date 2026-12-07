@@ -95,6 +95,28 @@
     Export CSV
 </button>
 
+<button onclick="sortHighToLow()">
+Sort Marks ↓
+</button>
+
+<button onclick="sortLowToHigh()">
+Sort Marks ↑
+</button>
+
+<select id="branchFilter" onchange="filterBranch()">
+
+<option value="All">All Branches</option>
+
+<option value="CSE">CSE</option>
+
+<option value="IT">IT</option>
+
+<option value="ECE">ECE</option>
+
+<option value="EEE">EEE</option>
+
+</select>
+
 <br><br>
 
 <table>
@@ -102,14 +124,15 @@
     <thead>
 
     <tr>
-        <th>Photo</th>
-        <th>Name</th>
-        <th>Roll No</th>
-        <th>Branch</th>
-        <th>Marks</th>
-        <th>Grade</th>
-        <th>Action</th>
-    </tr>
+    <th>Photo</th>
+    <th>Rank</th>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Branch</th>
+    <th>Marks</th>
+    <th>Grade</th>
+    <th>Action</th>
+</tr>
 
     </thead>
 

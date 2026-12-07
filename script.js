@@ -99,6 +99,7 @@ height="50"
 style="border-radius:50%;">
 </td>
 
+<td>${rank}</td>
 <td>${student.name}</td>
 
 <td>${student.roll}</td>
@@ -417,7 +418,15 @@ let sortedStudents =
 
 let leaderboardHTML = "";
 
-sortedStudents.forEach((student,index)=>{
+let rankedStudents =
+[...students].sort((a,b)=>b.marks-a.marks);
+
+students.forEach((student,index)=>{
+
+let rank =
+rankedStudents.findIndex(
+s => s.roll === student.roll
+) + 1;
 
 let medal = "";
 
@@ -522,5 +531,51 @@ color:darkblue;
 </html>
 
 `);
+
+}
+
+function filterBranch(){
+
+let branch =
+document.getElementById("branchFilter").value;
+
+let rows =
+document.querySelectorAll("#studentList tr");
+
+rows.forEach(row => {
+
+if(branch === "All"){
+
+row.style.display = "";
+
+}
+else{
+
+if(row.innerText.includes(branch)){
+row.style.display = "";
+}
+else{
+row.style.display = "none";
+}
+
+}
+
+});
+
+}
+
+function sortHighToLow(){
+
+students.sort((a,b) => b.marks - a.marks);
+
+saveData();
+
+}
+
+function sortLowToHigh(){
+
+students.sort((a,b) => a.marks - b.marks);
+
+saveData();
 
 }
